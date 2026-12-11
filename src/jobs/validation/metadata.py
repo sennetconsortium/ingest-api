@@ -202,13 +202,13 @@ def validate_tsv(
                 ):
                     return rest_bad_req(
                         f'Mismatch of "{entity_type} {sub_type}" and "metadata_schema_id". '
-                        f"File does match a valid Cedar schema. For more details, check out the docs: https://docs.sennetconsortium.org/libraries/ingest-validation-tools/schemas",
+                        f"File does match a valid Cedar schema. For more details, check out the docs: https://docs.sennetconsortium.org/registration/schemas/",
                         True,
                     )
             else:
                 return rest_bad_req(
                     f'Mismatch of "{entity_type}" and "metadata_schema_id". '
-                    f"File does match a valid Cedar schema. For more details, check out the docs: https://docs.sennetconsortium.org/libraries/ingest-validation-tools/schemas",
+                    f"File does match a valid Cedar schema. For more details, check out the docs: https://docs.sennetconsortium.org/registration/schemas/",
                     True,
                 )
 
@@ -482,7 +482,7 @@ def validate_records_uuids(
                 return rest_bad_req(
                     (
                         f'Unsupported uploaded TSV spec for "{entity_type} {sub_type}". Missing `{related_id_col}` column. '
-                        "For more details, check out the docs: https://docs.sennetconsortium.org/libraries/ingest-validation-tools/schemas"
+                        "For more details, check out the docs: https://docs.sennetconsortium.org/registration/schemas/"
                     ),
                     dict_only=True,
                 )
