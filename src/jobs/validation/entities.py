@@ -559,6 +559,8 @@ def validate_ancestor_id(header, ancestor_id, error_msg, rownum, valid_ancestor_
         file_is_valid = False
         error_msg.append(ln_err("cannot be blank", rownum, "ancestor_id"))
 
+    logger.info("Validating ancestor id")
+    logger.info("valid_ancestor_ids contents: %s", valid_ancestor_ids)
     if len(ancestor_id) > 0:
         if len(valid_ancestor_ids) > 0:
             for item in valid_ancestor_ids:
