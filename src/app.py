@@ -44,6 +44,7 @@ from routes.sources import sources_blueprint
 from routes.status import status_blueprint
 from routes.transfers import transfers_blueprint
 from routes.vitessce import vitessce_blueprint
+from routes.usage_analytics import usage_analytics_blueprint
 
 # Set logging format and level (default is warning)
 # All the API logging is forwarded to the uWSGI server and gets written into the log file `uwsgi-ingest-api.log`
@@ -86,6 +87,7 @@ app.register_blueprint(samples_blueprint)
 app.register_blueprint(collections_blueprint)
 app.register_blueprint(sankey_data_blueprint)
 app.register_blueprint(transfers_blueprint)
+app.register_blueprint(usage_analytics_blueprint)
 
 # Suppress InsecureRequestWarning warning when requesting status on https with ssl cert verify disabled
 urllib3.disable_warnings(category=InsecureRequestWarning)
