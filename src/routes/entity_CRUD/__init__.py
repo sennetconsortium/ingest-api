@@ -1079,6 +1079,7 @@ def publish_datastage(identifier: str, user: User):
                 data_access_level = node["data_access_level"]
                 status = node["status"]
                 metadata = node.get("metadata")
+                description = node.get("description")
                 if entity_type == "Sample":
                     if data_access_level != "public":
                         uuids_for_public.append(uuid)
@@ -1133,6 +1134,10 @@ def publish_datastage(identifier: str, user: User):
                     if status != "Published":
                         abort_bad_req(
                             f"{dataset_uuid} has an ancestor dataset that has not been Published. Will not Publish. Ancestor dataset is: {uuid}"
+                        )
+                    if description is None or len(description) < 50:
+                        abort_bad_req(
+                            f"{dataset_uuid} has an ancestor dataset that is either missing a description or too short of one. Will not Publish. Ancestor dataset is: {uuid}"
                         )
 
             if has_source is False:
