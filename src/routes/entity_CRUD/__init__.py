@@ -1079,6 +1079,7 @@ def publish_datastage(identifier: str, user: User):
                 data_access_level = node["data_access_level"]
                 status = node["status"]
                 metadata = node.get("metadata")
+                description = node.get("description")
                 if entity_type == "Sample":
                     if data_access_level != "public":
                         uuids_for_public.append(uuid)
@@ -1200,6 +1201,11 @@ def publish_datastage(identifier: str, user: User):
 
 
             if is_primary:
+                min_length = 50
+                if description is None or len(description) < min_length:
+                    abort_bad_req(
+                        f"{dataset_uuid} has a description that is less than 50 characters, will not Publish"
+                    )
                 # if this is not a component dataset (this will have been done for the multi-assay primary of the component)
                 # find any *metadata.tsv files in this dataset and check to make sure they are writable
                 dset_directory_to_check = ingest_helper.dataset_directory_absolute_path(dataset_data_access_level,
