@@ -1204,7 +1204,7 @@ def publish_datastage(identifier: str, user: User):
                 min_length = 50
                 if description is None or len(description) < min_length:
                     abort_bad_req(
-                        f"{dataset_uuid} has an ancestor primary dataset that is either missing a description or too short of one. Will not Publish. Ancestor dataset is: {uuid}"
+                        f"{dataset_uuid} has a description that is less than 50 characters, will not Publish"
                     )
                 # if this is not a component dataset (this will have been done for the multi-assay primary of the component)
                 # find any *metadata.tsv files in this dataset and check to make sure they are writable
