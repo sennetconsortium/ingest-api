@@ -1135,10 +1135,6 @@ def publish_datastage(identifier: str, user: User):
                         abort_bad_req(
                             f"{dataset_uuid} has an ancestor dataset that has not been Published. Will not Publish. Ancestor dataset is: {uuid}"
                         )
-                    if description is None or len(description) < 50:
-                        abort_bad_req(
-                            f"{dataset_uuid} has an ancestor dataset that is either missing a description or too short of one. Will not Publish. Ancestor dataset is: {uuid}"
-                        )
 
             if has_source is False:
                 abort_bad_req(f"{dataset_uuid}: no source found for dataset, will not Publish")
@@ -1205,6 +1201,11 @@ def publish_datastage(identifier: str, user: User):
 
 
             if is_primary:
+                min_length = 50
+                if description is None or len(description) < min_length:
+                    abort_bad_req(
+                        f"{dataset_uuid} has an ancestor primary dataset that is either missing a description or too short of one. Will not Publish. Ancestor dataset is: {uuid}"
+                    )
                 # if this is not a component dataset (this will have been done for the multi-assay primary of the component)
                 # find any *metadata.tsv files in this dataset and check to make sure they are writable
                 dset_directory_to_check = ingest_helper.dataset_directory_absolute_path(dataset_data_access_level,
