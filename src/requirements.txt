@@ -31,3 +31,7 @@ psutil>=7.0.0,<7.1
 portal-visualization[full]==0.5.13
 
 pandas~=2.3.1
+
+# petl version 1.8.x dropped Python 2 compatibility 
+# shims—including petl.compat.next—which breaks downstream libraries (such as frictionless)
+petl<=1.8
