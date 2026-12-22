@@ -374,10 +374,10 @@ class DataCiteDoiHelper:
 
     def is_invalid_doi(self, protocol):
         selection_protocol_pattern1 = re.match(
-            "^https://dx\.doi\.org/[\d]+\.[\d]+/protocols\.io\..*$", protocol
+            r"^https://dx\.doi\.org/[\d]+\.[\d]+/protocols\.io\..*$", protocol
         )
         selection_protocol_pattern2 = re.match(
-            "^dx\.doi\.org/[\d]+\.[\d]+/protocols\.io\..*$", protocol
+            r"^https://dx\.doi\.org/[\d]+\.[\d]+/protocols\.io\..*$", protocol
         )
         return selection_protocol_pattern2 is None and selection_protocol_pattern1 is None
 
